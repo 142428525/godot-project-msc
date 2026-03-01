@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=4 uid="uid://bskiox8dr0cdq"]
+
+[ext_resource type="Texture2D" uid="uid://b0k03y4qktd2x" path="res://icon.svg" id="1_ll7nw"]
+[ext_resource type="Script" uid="uid://x4v2iq5hlbdo" path="res://chessboard/pseudo_3d.gd" id="1_qffmw"]
+[ext_resource type="Script" uid="uid://dgidkafaohj35" path="res://chessboard/coord_grid.gd" id="2_pew6w"]
+[ext_resource type="Script" uid="uid://cmfedory5i6jw" path="res://chessboard/indicator.gd" id="3_31clv"]
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_lcq2m"]
+tile_data = PackedInt32Array(0, 0, 0, 65536, 0, 1, 1, 65536, 0, 65537, 65536, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lcq2m"]
+texture = ExtResource("1_ll7nw")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_oq3v3"]
+tile_size = Vector2i(256, 256)
+sources/0 = SubResource("TileSetAtlasSource_lcq2m")
+pattern_0 = SubResource("TileMapPattern_lcq2m")
+
+[node name="ChessboardRoot" type="Node2D"]
+
+[node name="Label" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_right = 192.0
+offset_bottom = 49.0
+text = "offset: (0.000000, 0.000000)
+phi: 0.000000
+tps: 60.000000"
+
+[node name="Pseudo3D" type="CanvasLayer" parent="."]
+layer = -1
+offset = Vector2(678, 424)
+scale = Vector2(0.25, 0.25)
+transform = Transform2D(0.25, 0, 0, 0.25, 678, 424)
+script = ExtResource("1_qffmw")
+
+[node name="NodeP3D" type="Node2D" parent="Pseudo3D"]
+unique_name_in_owner = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Pseudo3D/NodeP3D"]
+visible = false
+position = Vector2(349, 290)
+texture = ExtResource("1_ll7nw")
+
+[node name="TileMapLayers" type="Node2D" parent="Pseudo3D/NodeP3D"]
+unique_name_in_owner = true
+
+[node name="Indicator" type="Node2D" parent="Pseudo3D/NodeP3D/TileMapLayers"]
+unique_name_in_owner = true
+script = ExtResource("3_31clv")
+grid_radius = 3
+
+[node name="CoordGrid" type="Node2D" parent="Pseudo3D/NodeP3D/TileMapLayers"]
+unique_name_in_owner = true
+script = ExtResource("2_pew6w")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Pseudo3D/NodeP3D/TileMapLayers"]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAD/////AAAAAAAAAAD+////AAAAAAAAAAD///7/AAAAAAAAAAAAAAEAAAAAAAAAAAARAAAAAAAAAAAAAAARAAkAAAAAAAAAAAAAAAkAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_oq3v3")
